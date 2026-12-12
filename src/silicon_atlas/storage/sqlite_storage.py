@@ -23,7 +23,6 @@ def save_dataset(
     table_name: str,
 ) -> int:
     """Store a dataset in a SQLite database."""
-
     validate_table_name(table_name)
 
     if data.empty:
@@ -32,7 +31,7 @@ def save_dataset(
     path = Path(database_path)
     path.parent.mkdir(parents=True, exist_ok=True)
 
-   with closing(sqlite3.connect(path)) as connection, connection:
+    with closing(sqlite3.connect(path)) as connection, connection:
         data.to_sql(
             table_name,
             connection,
@@ -40,9 +39,7 @@ def save_dataset(
             index=False,
         )
 
-
     logger.info("Stored %d records in %s.", len(data), table_name)
-
     return len(data)
 
 
@@ -51,7 +48,6 @@ def load_dataset(
     table_name: str,
 ) -> pd.DataFrame:
     """Retrieve a dataset from a SQLite database."""
-
     validate_table_name(table_name)
 
     path = Path(database_path)
@@ -66,5 +62,4 @@ def load_dataset(
         )
 
     logger.info("Retrieved %d records.", len(data))
-
     return data
