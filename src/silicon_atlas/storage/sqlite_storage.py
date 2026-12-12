@@ -32,14 +32,14 @@ def save_dataset(
     path = Path(database_path)
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    with closing(sqlite3.connect(path)) as connection:
-        with connection:
-            data.to_sql(
-                table_name,
-                connection,
-                if_exists="append",
-                index=False,
-            )
+   with closing(sqlite3.connect(path)) as connection, connection:
+        data.to_sql(
+            table_name,
+            connection,
+            if_exists="append",
+            index=False,
+        )
+
 
     logger.info("Stored %d records in %s.", len(data), table_name)
 
